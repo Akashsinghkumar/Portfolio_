@@ -493,7 +493,7 @@ export default function MobileBottomNav() {
                   </a>
 
                   <a
-                    href="https://wa.me/918580051079"
+                    href="https://wa.me/917739339852"
                     target="_blank"
                     rel="noreferrer"
                     aria-label="WhatsApp"
@@ -548,11 +548,11 @@ export default function MobileBottomNav() {
 
           {/* WhatsApp (replaces Email icon in bottom dock) */}
           <a
-            href="https://wa.me/918580051079"
+            href="https://wa.me/917739339852"
             target="_blank"
             rel="noreferrer"
             aria-label="Chat on WhatsApp"
-            title="WhatsApp (+91 8580051079)"
+            title="WhatsApp (+91 7739339852)"
             className="flex items-center justify-center rounded-full text-emerald-600 hover:text-emerald-700 px-3.5 py-2.5 transition-all duration-200"
           >
             <WhatsappSvg className="w-5 h-5" />

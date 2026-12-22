@@ -147,9 +147,9 @@ export default function TestimonialsFaqContact() {
               <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 border-b border-slate-200/40 pb-5">
                 {/* Phone Call */}
                 <a
-                  href="tel:8580051079"
+                  href="tel:7739339852"
                   className="w-10 h-10 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-[#d69f10] hover:text-[#d69f10]/80 hover:border-[#d69f10]/50 transition-all shadow-xs"
-                  title="Call: +91 8580051079"
+                  title="Call: +91 7739339852"
                 >
                   <Phone className="w-4 h-4" />
                 </a>
@@ -165,11 +165,11 @@ export default function TestimonialsFaqContact() {
 
                 {/* WhatsApp */}
                 <a
-                  href="https://wa.me/918580051079"
+                  href="https://wa.me/917739339852"
                   target="_blank"
                   rel="noreferrer"
                   className="w-10 h-10 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-[#d69f10] hover:text-[#d69f10]/80 hover:border-[#d69f10]/50 transition-all shadow-xs"
-                  title="WhatsApp: +91 8580051079"
+                  title="WhatsApp: +91 7739339852"
                 >
                   <WhatsappIcon className="w-4 h-4" />
                 </a>

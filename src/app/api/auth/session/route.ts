@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
         password,
         '',
         (name || 'Akash Kumar').trim(),
-        '+91 8580051079',
+        '+91 7739339852',
         'akashsingh91554@gmail.com',
         'Full Stack Developer'
       );

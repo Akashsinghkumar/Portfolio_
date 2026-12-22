@@ -71,7 +71,7 @@ export default function Footer() {
               <LinkedinIcon className="w-3.5 h-3.5" />
             </a>
             <a
-              href="https://wa.me/918580051079"
+              href="https://wa.me/917739339852"
               target="_blank"
               rel="noreferrer"
               className="text-slate-600 hover:text-[#d69f10] transition-colors p-2 border border-slate-300 rounded-full hover:border-[#d69f10]"
