@@ -96,7 +96,7 @@ export default function Footer() {
         href="https://wa.me/918580051079"
         target="_blank"
         rel="noreferrer"
-        className="fixed bottom-6 right-6 z-40 p-3.5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full shadow-2xl transition-all hover:scale-110 cursor-pointer flex items-center justify-center border border-emerald-400/50 animate-bounce"
+        className="fixed bottom-24 right-5 lg:bottom-6 lg:right-6 z-40 p-3.5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full shadow-2xl transition-all hover:scale-110 cursor-pointer flex items-center justify-center border border-emerald-400/50 animate-bounce"
         title="Chat on WhatsApp (+91 8580051079)"
       >
         <WhatsappIcon className="w-5 h-5 fill-current" />

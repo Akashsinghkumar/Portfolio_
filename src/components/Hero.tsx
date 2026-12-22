@@ -8,15 +8,33 @@ export default function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const wasUnmutedRef = useRef(false);
+  const userManuallyMutedRef = useRef(false);
+  const isInViewRef = useRef(true);
+
+  const tryUnmute = async () => {
+    const video = videoRef.current;
+    if (!video || userManuallyMutedRef.current || !isInViewRef.current) return;
+    try {
+      video.muted = false;
+      await video.play();
+      setIsMuted(false);
+    } catch {
+      video.muted = true;
+      setIsMuted(true);
+      video.play().catch(() => {});
+    }
+  };
 
   const toggleAudio = () => {
-    if (videoRef.current) {
-      const nextMuted = !isMuted;
-      videoRef.current.muted = nextMuted;
-      wasUnmutedRef.current = !nextMuted;
-      setIsMuted(nextMuted);
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    userManuallyMutedRef.current = nextMuted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.play().catch(() => {});
     }
+    setIsMuted(nextMuted);
   };
 
   useEffect(() => {
@@ -26,24 +44,35 @@ export default function Hero() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         const video = videoRef.current;
+        isInViewRef.current = entry.isIntersecting;
         if (!video) return;
 
         if (!entry.isIntersecting) {
-          if (!video.muted) {
-            wasUnmutedRef.current = true;
-            video.muted = true;
-            setIsMuted(true);
-          }
-        } else if (wasUnmutedRef.current) {
-          video.muted = false;
-          setIsMuted(false);
+          video.muted = true;
+          setIsMuted(true);
+        } else if (!userManuallyMutedRef.current) {
+          void tryUnmute();
         }
       },
       { threshold: 0.25 }
     );
 
     observer.observe(section);
-    return () => observer.disconnect();
+
+    const handleFirstInteraction = () => {
+      if (isInViewRef.current && !userManuallyMutedRef.current && videoRef.current?.muted) {
+        void tryUnmute();
+      }
+    };
+
+    window.addEventListener("pointerdown", handleFirstInteraction, { passive: true });
+    window.addEventListener("keydown", handleFirstInteraction, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pointerdown", handleFirstInteraction);
+      window.removeEventListener("keydown", handleFirstInteraction);
+    };
   }, []);
 
   return (
