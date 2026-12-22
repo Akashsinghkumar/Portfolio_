@@ -90,6 +90,18 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Persistent Pulsing Floating WhatsApp Button (Laptop/Desktop only) */}
+      <a
+        href="https://wa.me/917739339852"
+        target="_blank"
+        rel="noreferrer"
+        className="hidden lg:flex fixed bottom-6 right-6 z-40 p-3.5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full shadow-2xl transition-all hover:scale-110 cursor-pointer items-center justify-center border border-emerald-400/50 animate-bounce"
+        title="Chat on WhatsApp (+91 7739339852)"
+        aria-label="Chat on WhatsApp"
+      >
+        <WhatsappIcon className="w-5 h-5 fill-current" />
+      </a>
     </footer>
   );
 }
