@@ -2,18 +2,17 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Volume2, VolumeX, ArrowUpRight, Plus, Download } from "lucide-react";
+import { ArrowUpRight, Plus, Download } from "lucide-react";
 
 export default function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const userManuallyMutedRef = useRef(false);
   const isInViewRef = useRef(true);
 
   const tryUnmute = async () => {
     const video = videoRef.current;
-    if (!video || userManuallyMutedRef.current || !isInViewRef.current) return;
+    if (!video || !isInViewRef.current) return;
     try {
       video.muted = false;
       await video.play();
@@ -23,18 +22,6 @@ export default function Hero() {
       setIsMuted(true);
       video.play().catch(() => {});
     }
-  };
-
-  const toggleAudio = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !isMuted;
-    userManuallyMutedRef.current = nextMuted;
-    video.muted = nextMuted;
-    if (!nextMuted) {
-      video.play().catch(() => {});
-    }
-    setIsMuted(nextMuted);
   };
 
   useEffect(() => {
@@ -50,7 +37,7 @@ export default function Hero() {
         if (!entry.isIntersecting) {
           video.muted = true;
           setIsMuted(true);
-        } else if (!userManuallyMutedRef.current) {
+        } else {
           void tryUnmute();
         }
       },
@@ -60,7 +47,7 @@ export default function Hero() {
     observer.observe(section);
 
     const handleFirstInteraction = () => {
-      if (isInViewRef.current && !userManuallyMutedRef.current && videoRef.current?.muted) {
+      if (isInViewRef.current && videoRef.current?.muted) {
         void tryUnmute();
       }
     };
@@ -95,20 +82,6 @@ export default function Hero() {
           <source src="/hii_akash_kumar.mp4" type="video/mp4" />
         </video>
       </div>
-
-      {/* Floating Audio Button */}
-      <button
-        onClick={toggleAudio}
-        className="fixed top-28 right-6 md:right-12 z-40 p-3 bg-white/85 backdrop-blur-md border border-slate-200 rounded-full text-[#d69f10] hover:border-[#d69f10] transition-all cursor-pointer shadow-md group"
-        aria-label="Toggle Background Sound"
-        title={isMuted ? "Unmute Sound" : "Mute Sound"}
-      >
-        {isMuted ? (
-          <VolumeX className="w-5 h-5 text-slate-600 group-hover:text-[#d69f10]" />
-        ) : (
-          <Volume2 className="w-5 h-5 text-[#d69f10] animate-pulse" />
-        )}
-      </button>
 
       {/* Main Content Container - Desktop only; Mobile & Tablet show clean video */}
       <div className="hidden lg:block max-w-7xl mx-auto w-full relative z-10 my-auto text-left">

@@ -1,10 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Home, Briefcase, Mail, Download, X, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Home,
+  Briefcase,
+  Mail,
+  Download,
+  X,
+  ChevronRight,
+  Camera,
+  LogOut,
+  RotateCcw,
+} from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
-type SectionId = "home" | "projects" | "contact" | "about";
+type SectionId = "home" | "projects" | "about";
+
+const DEFAULT_AVATAR = "/developer_portrait.png";
+const AVATAR_STORAGE_KEY = "portfolio_profile_avatar";
 
 const menuItems = [
   { name: "Home", href: "#home" },
@@ -18,12 +31,60 @@ const menuItems = [
   { name: "Contact", href: "#contact" },
 ];
 
+const WhatsappSvg = ({ className }: { className?: string }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+  </svg>
+);
+
+async function compressAvatarFile(file: File): Promise<string> {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.readAsDataURL(file);
+  });
+
+  return new Promise<string>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return reject(new Error("Canvas unavailable"));
+
+      const minDim = Math.min(img.width, img.height);
+      const sx = (img.width - minDim) / 2;
+      const sy = (img.height - minDim) / 2;
+      ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => reject(new Error("Invalid image"));
+    img.src = dataUrl;
+  });
+}
+
 export default function MobileBottomNav() {
   const [active, setActive] = useState<SectionId>("home");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [showProfileEditor, setShowProfileEditor] = useState(false);
+  const [avatarUrl, setAvatarUrl] = useState(DEFAULT_AVATAR);
+
+  const [authenticated, setAuthenticated] = useState(false);
+  const [hasAdmin, setHasAdmin] = useState(true);
+  const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [displayName, setDisplayName] = useState("Akash Kumar");
+  const [authError, setAuthError] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const sectionIds: SectionId[] = ["home", "about", "projects", "contact"];
+    const sectionIds: SectionId[] = ["home", "about", "projects"];
     const observers: IntersectionObserver[] = [];
 
     sectionIds.forEach((id) => {
@@ -45,6 +106,126 @@ export default function MobileBottomNav() {
 
     return () => observers.forEach((obs) => obs.disconnect());
   }, []);
+
+  useEffect(() => {
+    const localSaved =
+      typeof window !== "undefined" ? localStorage.getItem(AVATAR_STORAGE_KEY) : null;
+    if (localSaved) {
+      setAvatarUrl(localSaved);
+    }
+
+    fetch("/api/profile-avatar")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.persisted && data?.avatarUrl) {
+          setAvatarUrl(data.avatarUrl);
+          localStorage.setItem(AVATAR_STORAGE_KEY, data.avatarUrl);
+        }
+      })
+      .catch(() => {});
+
+    fetch("/api/auth/session")
+      .then((res) => res.json())
+      .then((data) => {
+        setAuthenticated(Boolean(data?.authenticated));
+        const adminPresent = Boolean(data?.hasAdmin);
+        setHasAdmin(adminPresent);
+        if (!adminPresent) {
+          setAuthMode("register");
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    setStatusMessage("");
+    setBusy(true);
+    try {
+      const res = await fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: authMode,
+          username,
+          password,
+          name: displayName,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAuthError(data?.error || "Authentication failed.");
+      } else {
+        setAuthenticated(true);
+        setHasAdmin(true);
+        setPassword("");
+        setStatusMessage("Logged in! Ab aap profile image change kar sakte hain.");
+      }
+    } catch {
+      setAuthError("Network error. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    setBusy(true);
+    try {
+      await fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "logout" }),
+      });
+      setAuthenticated(false);
+      setStatusMessage("");
+      setAuthError("");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const saveAvatar = async (nextUrl: string) => {
+    setAuthError("");
+    setStatusMessage("");
+    setBusy(true);
+    try {
+      const res = await fetch("/api/profile-avatar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ avatarUrl: nextUrl }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAuthError(data?.error || "Failed to update image.");
+        return;
+      }
+      setAvatarUrl(nextUrl);
+      if (nextUrl === DEFAULT_AVATAR) {
+        localStorage.removeItem(AVATAR_STORAGE_KEY);
+      } else {
+        localStorage.setItem(AVATAR_STORAGE_KEY, nextUrl);
+      }
+      setStatusMessage("Profile image updated!");
+    } catch {
+      setAuthError("Failed to upload image.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await compressAvatarFile(file);
+      await saveAvatar(compressed);
+    } catch {
+      setAuthError("Could not process this image file.");
+    } finally {
+      e.target.value = "";
+    }
+  };
 
   const pillClass = (isActive: boolean) =>
     `flex items-center justify-center rounded-full transition-all duration-200 ${
@@ -74,26 +255,36 @@ export default function MobileBottomNav() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="relative z-10 w-[82vw] max-w-[330px] h-full bg-white text-slate-900 shadow-2xl flex flex-col justify-between overflow-y-auto"
+              className="relative z-10 w-[84vw] max-w-[340px] h-full bg-white text-slate-900 shadow-2xl flex flex-col justify-between overflow-y-auto"
             >
-              {/* Top Header */}
               <div>
+                {/* Top Header: Tapping Profile Image / Name opens Login/Register + Image Change */}
                 <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200/80 bg-[#cdebf7]/60">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src="/developer_portrait.png"
-                      alt="Akash Kumar"
-                      className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-xs"
-                    />
+                  <button
+                    type="button"
+                    onClick={() => setShowProfileEditor((prev) => !prev)}
+                    className="flex items-center gap-3 text-left group cursor-pointer"
+                    title="Tap to change profile image"
+                  >
+                    <div className="relative">
+                      <img
+                        src={avatarUrl}
+                        alt="Akash Kumar"
+                        className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-xs group-hover:ring-2 group-hover:ring-[#d69f10] transition-all"
+                      />
+                      <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#e5ad19] text-slate-950 flex items-center justify-center border border-white shadow-2xs">
+                        <Camera className="w-2.5 h-2.5" />
+                      </span>
+                    </div>
                     <div>
-                      <p className="font-display font-black text-sm tracking-wider uppercase text-slate-900">
+                      <p className="font-display font-black text-sm tracking-wider uppercase text-slate-900 group-hover:text-[#d69f10] transition-colors">
                         AKASH <span className="text-[#d69f10]">KUMAR</span>
                       </p>
                       <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
-                        Portfolio Menu
+                        {authenticated ? "Tap to edit photo" : "Tap to login & edit photo"}
                       </p>
                     </div>
-                  </div>
+                  </button>
 
                   <button
                     type="button"
@@ -104,6 +295,146 @@ export default function MobileBottomNav() {
                     <X className="w-5 h-5" />
                   </button>
                 </div>
+
+                {/* Expandable Profile Photo + Login/Register Panel */}
+                <AnimatePresence>
+                  {showProfileEditor && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="overflow-hidden border-b border-slate-200 bg-slate-50/90"
+                    >
+                      <div className="p-4 space-y-3">
+                        {authenticated ? (
+                          <div className="space-y-3">
+                            <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                              Change Profile Photo
+                            </p>
+                            <input
+                              ref={fileInputRef}
+                              type="file"
+                              accept="image/*"
+                              onChange={handleFileChange}
+                              className="hidden"
+                            />
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => fileInputRef.current?.click()}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#e5ad19] hover:bg-[#d69f10] text-slate-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer disabled:opacity-60"
+                              >
+                                <Camera className="w-3.5 h-3.5" />
+                                {busy ? "Saving..." : "Choose Photo"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => saveAvatar(DEFAULT_AVATAR)}
+                                title="Reset to Default"
+                                className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-slate-950 text-xs font-bold cursor-pointer"
+                              >
+                                <RotateCcw className="w-3.5 h-3.5" />
+                                Reset
+                              </button>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={busy}
+                              onClick={handleLogout}
+                              className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 hover:text-rose-600 cursor-pointer"
+                            >
+                              <LogOut className="w-3.5 h-3.5" />
+                              Logout
+                            </button>
+                          </div>
+                        ) : (
+                          <form onSubmit={handleAuthSubmit} className="space-y-2.5">
+                            <div className="flex rounded-xl bg-slate-200/80 p-1 text-[11px] font-extrabold uppercase tracking-wider">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setAuthMode("login");
+                                  setAuthError("");
+                                }}
+                                className={`flex-1 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                                  authMode === "login"
+                                    ? "bg-white text-slate-950 shadow-2xs"
+                                    : "text-slate-600"
+                                }`}
+                              >
+                                Login
+                              </button>
+                              {!hasAdmin && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setAuthMode("register");
+                                    setAuthError("");
+                                  }}
+                                  className={`flex-1 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                                    authMode === "register"
+                                      ? "bg-white text-slate-950 shadow-2xs"
+                                      : "text-slate-600"
+                                  }`}
+                                >
+                                  Register
+                                </button>
+                              )}
+                            </div>
+
+                            {authMode === "register" && (
+                              <input
+                                type="text"
+                                value={displayName}
+                                onChange={(e) => setDisplayName(e.target.value)}
+                                placeholder="Full Name"
+                                className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#d69f10]"
+                              />
+                            )}
+                            <input
+                              type="text"
+                              required
+                              value={username}
+                              onChange={(e) => setUsername(e.target.value)}
+                              placeholder="Username"
+                              className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#d69f10]"
+                            />
+                            <input
+                              type="password"
+                              required
+                              value={password}
+                              onChange={(e) => setPassword(e.target.value)}
+                              placeholder="Password"
+                              className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#d69f10]"
+                            />
+                            <button
+                              type="submit"
+                              disabled={busy}
+                              className="w-full py-2 rounded-xl bg-[#e5ad19] hover:bg-[#d69f10] text-slate-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer disabled:opacity-60"
+                            >
+                              {busy
+                                ? "Please wait..."
+                                : authMode === "register"
+                                ? "Register & Continue"
+                                : "Login to Change Photo"}
+                            </button>
+                          </form>
+                        )}
+
+                        {authError && (
+                          <p className="text-[11px] font-bold text-rose-600">{authError}</p>
+                        )}
+                        {statusMessage && (
+                          <p className="text-[11px] font-bold text-emerald-600">
+                            {statusMessage}
+                          </p>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 {/* Arranged Menu Links */}
                 <nav aria-label="Mobile Drawer Menu" className="px-4 py-4 flex flex-col space-y-1">
@@ -169,9 +500,7 @@ export default function MobileBottomNav() {
                     title="WhatsApp"
                     className="p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-[#d69f10] hover:border-[#d69f10] transition-colors shadow-2xs"
                   >
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                    </svg>
+                    <WhatsappSvg className="w-4 h-4" />
                   </a>
 
                   <a
@@ -217,15 +546,16 @@ export default function MobileBottomNav() {
             <Briefcase className="w-5 h-5 stroke-[2.1]" />
           </a>
 
-          {/* Contact */}
+          {/* WhatsApp (replaces Email icon in bottom dock) */}
           <a
-            href="#contact"
-            onClick={() => setActive("contact")}
-            aria-label="Contact"
-            title="Contact"
-            className={pillClass(active === "contact")}
+            href="https://wa.me/918580051079"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="WhatsApp (+91 8580051079)"
+            className="flex items-center justify-center rounded-full text-emerald-600 hover:text-emerald-700 px-3.5 py-2.5 transition-all duration-200"
           >
-            <Mail className="w-5 h-5 stroke-[2.1]" />
+            <WhatsappSvg className="w-5 h-5" />
           </a>
 
           {/* Download Resume */}
@@ -254,7 +584,7 @@ export default function MobileBottomNav() {
             }`}
           >
             <img
-              src="/developer_portrait.png"
+              src={avatarUrl}
               alt="Akash Kumar"
               className="w-7 h-7 rounded-full object-cover border border-slate-200"
             />
