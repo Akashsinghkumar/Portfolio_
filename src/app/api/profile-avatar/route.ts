@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import { verifySession } from '@/lib/session';
 
-const DEFAULT_AVATAR = '/developer_portrait.png';
+const DEFAULT_AVATAR = '/profile_avatar.jpg';
 
 export async function GET() {
   try {

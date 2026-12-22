@@ -16,7 +16,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 type SectionId = "home" | "projects" | "about";
 
-const DEFAULT_AVATAR = "/developer_portrait.png";
+const DEFAULT_AVATAR = "/profile_avatar.jpg";
 const AVATAR_STORAGE_KEY = "portfolio_profile_avatar";
 
 const menuItems = [
