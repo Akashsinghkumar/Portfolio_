@@ -8,6 +8,7 @@ import Process from "@/components/Process";
 import WhyWorkWithMe from "@/components/WhyWorkWithMe";
 import TestimonialsFaqContact from "@/components/TestimonialsFaqContact";
 import Footer from "@/components/Footer";
+import MobileBottomNav from "@/components/MobileBottomNav";
 
 export default function Home() {
   return (
@@ -33,7 +34,10 @@ export default function Home() {
 
         <TestimonialsFaqContact />
       </main>
-      <Footer />
+      <div className="pb-20 lg:pb-0">
+        <Footer />
+      </div>
+      <MobileBottomNav />
     </SmoothScroll>
   );
 }

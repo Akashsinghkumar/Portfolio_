@@ -1,22 +1,57 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Volume2, VolumeX, ArrowUpRight, Plus, Download } from "lucide-react";
 
 export default function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const wasUnmutedRef = useRef(false);
 
   const toggleAudio = () => {
     if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
+      const nextMuted = !isMuted;
+      videoRef.current.muted = nextMuted;
+      wasUnmutedRef.current = !nextMuted;
+      setIsMuted(nextMuted);
     }
   };
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        if (!entry.isIntersecting) {
+          if (!video.muted) {
+            wasUnmutedRef.current = true;
+            video.muted = true;
+            setIsMuted(true);
+          }
+        } else if (wasUnmutedRef.current) {
+          video.muted = false;
+          setIsMuted(false);
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-between pt-28 pb-12 px-6 md:px-12 overflow-hidden bg-[#cdebf7] text-slate-900 transition-colors duration-300">
+    <section
+      id="home"
+      ref={sectionRef}
+      className="relative w-full min-h-screen flex flex-col justify-between pt-28 pb-12 px-6 md:px-12 overflow-hidden bg-[#cdebf7] text-slate-900 transition-colors duration-300"
+    >
       
       {/* Background Video - Starts below header and covers to the bottom */}
       <div className="absolute inset-x-0 bottom-0 top-[75px] z-0 overflow-hidden">
@@ -46,8 +81,8 @@ export default function Hero() {
         )}
       </button>
 
-      {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto w-full relative z-10 my-auto text-left">
+      {/* Main Content Container - Desktop only; Mobile & Tablet show clean video */}
+      <div className="hidden lg:block max-w-7xl mx-auto w-full relative z-10 my-auto text-left">
         
         {/* Headline & Bio */}
         <div className="space-y-6 max-w-4xl">
@@ -116,8 +151,8 @@ export default function Hero() {
 
       </div>
 
-      {/* Bottom Bar */}
-      <div className="max-w-7xl mx-auto w-full relative z-10 pt-12 border-t border-slate-300/50 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-700 font-bold gap-4">
+      {/* Bottom Bar - Desktop only */}
+      <div className="hidden lg:flex max-w-7xl mx-auto w-full relative z-10 pt-12 border-t border-slate-300/50 flex-col sm:flex-row justify-between items-center text-xs text-slate-700 font-bold gap-4">
         <span>© AKASH KUMAR PORTFOLIO</span>
         <span className="font-mono text-[#d69f10] uppercase tracking-widest">SCROLL TO DISCOVER ↓</span>
       </div>
