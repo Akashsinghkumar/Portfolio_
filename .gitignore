@@ -46,3 +46,8 @@ next-env.d.ts
 AGENTS.md
 CLAUDE.md
 project_memory.md
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars
