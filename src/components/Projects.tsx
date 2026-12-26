@@ -30,6 +30,57 @@ export default function Projects() {
 
   const featuredProjects = [
     {
+      title: "JobSaathi",
+      description: "Modern job portal & career matching platform connecting verified employers and candidates.",
+      detailedDescription: "A fast, full-stack job discovery and recruitment platform built for Indian job seekers and employers. Features smart job search, role & salary filtering, candidate applications, and edge-accelerated performance on Cloudflare Workers.",
+      tech: ["Next.js", "Tailwind CSS", "Cloudflare Workers", "TypeScript", "Responsive UI"],
+      features: [
+        "Fast job search and category filtering across industries and locations.",
+        "Structured job cards with salary, experience, and employer details.",
+        "Streamlined candidate application and employer hiring workflow.",
+        "Global edge delivery on Cloudflare Workers with mobile-first design."
+      ],
+      image: "/project_jobsaathi.jpg",
+      demoUrl: "https://jobsaathi.akashsingh91554.workers.dev/",
+      githubUrl: "https://jobsaathi.akashsingh91554.workers.dev/",
+      category: "Job Portal & SaaS",
+      icon: Code,
+    },
+    {
+      title: "Nirman Consultants",
+      description: "Architecture & structural engineering consultancy with 800+ projects across 40+ cities.",
+      detailedDescription: "Official corporate web platform for Nirman Consultants (headquartered in Kanpur, founded in 1991 by IIT Roorkee alumnus Ajay Gupta). Showcases 800+ residential, commercial, and industrial architecture and structural engineering projects across 40+ cities.",
+      tech: ["Next.js", "Tailwind CSS", "Cloudflare Workers", "Framer Motion", "SEO Engine"],
+      features: [
+        "Portfolio showcase spanning 800+ residential, commercial & industrial builds.",
+        "Architectural & structural engineering consultancy service breakdown.",
+        "Legacy & leadership profile highlighting 30+ years of engineering trust.",
+        "Direct consultation inquiry flow with responsive multi-device previews."
+      ],
+      image: "/project_nirman.jpg",
+      demoUrl: "https://nirman.akashsingh91554.workers.dev/",
+      githubUrl: "https://nirman.akashsingh91554.workers.dev/",
+      category: "Architecture & Engineering",
+      icon: Code,
+    },
+    {
+      title: "Fateh Steel Services",
+      description: "Special Alloy, Carbon & Tool Steel manufacturer and supplier with full product specs.",
+      detailedDescription: "An industrial B2B manufacturing and supply portal for Fateh Steel Services (GST & Udyam Registered). Highlights Special Alloy Steel, Carbon Steel, Tool Steel, Bright Round Bars (14mm–230mm), RCS (55mm–160mm), and Hexagonal Bars (24mm–78mm).",
+      tech: ["Next.js", "Tailwind CSS", "Cloudflare Workers", "Industrial UI", "Responsive Design"],
+      features: [
+        "Detailed catalog for Special Alloy, Carbon & Tool Steel grades.",
+        "Size & specification tables for Round Bars, RCS, and Hexagonal Bars.",
+        "GST & Udyam registered B2B credibility and direct quote inquiry flow.",
+        "Fast edge-cached delivery on Cloudflare Workers across all devices."
+      ],
+      image: "/project_fateh_steel.jpg",
+      demoUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
+      githubUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
+      category: "Industrial & Steel Manufacturing",
+      icon: Code,
+    },
+    {
       title: "PolyRevive Innovation",
       description: "Sustainable PET recycling, flakes processing & eco-friendly manufacturing platform.",
       detailedDescription: "A high-performance corporate platform designed for PolyRevive Innovation Private Limited. Highlights sustainable PET bottle recycling, industrial flakes & pellets processing, environmental impact statistics, and B2B international trade workflows.",
