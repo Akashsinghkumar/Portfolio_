@@ -133,6 +133,22 @@ export default function Projects() {
       icon: Code,
     },
     {
+      title: "Nirman Consultants — Architectural Studio",
+      description: "Architectural & structural engineering consultancy showcase with modern project galleries.",
+      detailedDescription: "A refined architectural and structural engineering consultancy web application for Nirman Consultants. Highlights residential, commercial, and industrial design capabilities, structural engineering services, and direct client consultation.",
+      tech: ["Next.js", "Tailwind CSS", "Cloudflare Workers", "Framer Motion", "Responsive UI"],
+      features: [
+        "Architectural & structural engineering service showcase.",
+        "Curated residential, commercial, and industrial project galleries.",
+        "Interactive consultation inquiry flow across all devices.",
+        "Fast global edge delivery on Cloudflare Workers."
+      ],
+      image: "/project_nirman_consultants.png",
+      demoUrl: "https://nirman-consultants.akashsingh91554.workers.dev/",
+      githubUrl: "https://nirman-consultants.akashsingh91554.workers.dev/",
+      icon: Code,
+    },
+    {
       title: "Fateh Steel Services",
       description: "Special Alloy, Carbon & Tool Steel manufacturer and supplier with full product specs.",
       detailedDescription: "An industrial B2B manufacturing and supply portal for Fateh Steel Services (GST & Udyam Registered). Highlights Special Alloy Steel, Carbon Steel, Tool Steel, Bright Round Bars (14mm–230mm), RCS (55mm–160mm), and Hexagonal Bars (24mm–78mm).",
