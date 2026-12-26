@@ -113,21 +113,14 @@ export default function Process() {
           const SvgIcon = step.SvgIcon;
           return (
             <div key={idx} className="flex flex-col items-center text-center group">
-              {/* Circle container */}
-              <div className="relative">
-                <motion.div
-                  className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-center group-hover:border-[#d69f10]/50 group-hover:bg-white transition-all shadow-xs"
-                  whileHover={{ scale: 1.06, y: -2 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <SvgIcon />
-                </motion.div>
-
-                {/* Step number badge */}
-                <div className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#e5ad19] border border-white text-[9px] font-black text-slate-950 rounded-full flex items-center justify-center font-mono shadow-xs">
-                  {idx + 1}
-                </div>
-              </div>
+              {/* Icon container */}
+              <motion.div
+                className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-center group-hover:border-[#d69f10]/50 group-hover:bg-white transition-all shadow-xs"
+                whileHover={{ scale: 1.06, y: -2 }}
+                transition={{ duration: 0.2 }}
+              >
+                <SvgIcon />
+              </motion.div>
 
               {/* Step name */}
               <div className="mt-3">
