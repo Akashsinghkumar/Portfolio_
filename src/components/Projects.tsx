@@ -18,6 +18,11 @@ interface Project {
   tech: string[];
   features: string[];
   image: string;
+  responsiveImages?: {
+    desktop: string;
+    tablet: string;
+    mobile: string;
+  };
   demoUrl: string;
   githubUrl: string;
   category: string;
@@ -58,6 +63,11 @@ export default function Projects() {
         "Direct consultation inquiry flow with responsive multi-device previews."
       ],
       image: "/project_nirman.png",
+      responsiveImages: {
+        desktop: "/nirman_desktop_full.png",
+        tablet: "/nirman_tablet_full.png",
+        mobile: "/nirman_mobile_full.png",
+      },
       demoUrl: "https://nirman.akashsingh91554.workers.dev/",
       githubUrl: "https://nirman.akashsingh91554.workers.dev/",
       category: "Architecture & Engineering",
@@ -492,24 +502,63 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Screen Mockup Frame */}
-              <div className="w-full flex items-center justify-center py-4 bg-slate-50 border border-slate-200/50 rounded-2xl overflow-hidden">
-                <div
-                  className={`transition-all duration-500 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-md relative ${
-                    previewDevice === "desktop"
-                      ? "w-full h-80"
-                      : previewDevice === "tablet"
-                      ? "w-[480px] h-[340px]"
-                      : "w-[260px] h-[380px]"
-                  }`}
-                >
-                  <Image
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    fill
-                    className="object-cover object-top"
-                  />
-                </div>
+              {/* Screen Mockup Frame — Real Responsive Viewport & Scrollable */}
+              <div className="w-full flex items-center justify-center p-3 md:p-5 bg-slate-50 border border-slate-200/50 rounded-2xl overflow-hidden">
+                {selectedProject.responsiveImages ? (
+                  <div
+                    className={`transition-all duration-300 overflow-y-auto overflow-x-hidden rounded-2xl border-2 border-slate-300 bg-white shadow-lg ${
+                      previewDevice === "desktop"
+                        ? "w-full h-[460px]"
+                        : previewDevice === "tablet"
+                        ? "w-full max-w-[540px] h-[480px]"
+                        : "w-[310px] sm:w-[360px] h-[540px] rounded-[28px] border-[6px] border-slate-800"
+                    }`}
+                  >
+                    <img
+                      src={selectedProject.responsiveImages[previewDevice]}
+                      alt={`${selectedProject.title} ${previewDevice} preview`}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`transition-all duration-300 overflow-hidden bg-white shadow-lg relative ${
+                      previewDevice === "desktop"
+                        ? "w-full h-[460px] rounded-xl border border-slate-300"
+                        : previewDevice === "tablet"
+                        ? "w-full max-w-[540px] h-[480px] rounded-2xl border-4 border-slate-700"
+                        : "w-[310px] sm:w-[375px] h-[540px] rounded-[28px] border-[6px] border-slate-800"
+                    }`}
+                  >
+                    <iframe
+                      key={`${selectedProject.demoUrl}-${previewDevice}`}
+                      src={selectedProject.demoUrl}
+                      title={`${selectedProject.title} ${previewDevice} live preview`}
+                      className="border-0 bg-white origin-top-left"
+                      style={
+                        previewDevice === "desktop"
+                          ? {
+                              width: "1280px",
+                              height: "767px",
+                              transform: "scale(0.6)",
+                              transformOrigin: "top left",
+                            }
+                          : previewDevice === "tablet"
+                          ? {
+                              width: "768px",
+                              height: "686px",
+                              transform: "scale(0.7)",
+                              transformOrigin: "top left",
+                            }
+                          : {
+                              width: "100%",
+                              height: "100%",
+                            }
+                      }
+                      loading="lazy"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Specifications details */}
