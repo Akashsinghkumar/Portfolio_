@@ -206,6 +206,7 @@ export default function MobileBottomNav() {
       } else {
         localStorage.setItem(AVATAR_STORAGE_KEY, nextUrl);
       }
+      window.dispatchEvent(new CustomEvent("portfolio-avatar-updated", { detail: nextUrl }));
       setStatusMessage("Profile image updated!");
     } catch {
       setAuthError("Failed to upload image.");

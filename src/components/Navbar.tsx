@@ -1,11 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 
+const DEFAULT_AVATAR = "/profile_avatar.jpg";
+const AVATAR_STORAGE_KEY = "portfolio_profile_avatar";
+
 export default function Navbar() {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [avatarUrl, setAvatarUrl] = useState(DEFAULT_AVATAR);
+
+  useEffect(() => {
+    const localSaved =
+      typeof window !== "undefined" ? localStorage.getItem(AVATAR_STORAGE_KEY) : null;
+    if (localSaved) {
+      setAvatarUrl(localSaved);
+    }
+
+    fetch("/api/profile-avatar")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.persisted && data?.avatarUrl) {
+          setAvatarUrl(data.avatarUrl);
+        }
+      })
+      .catch(() => {});
+
+    const handleAvatarUpdate = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent.detail) {
+        setAvatarUrl(customEvent.detail);
+      }
+    };
+
+    window.addEventListener("portfolio-avatar-updated", handleAvatarUpdate);
+    return () => window.removeEventListener("portfolio-avatar-updated", handleAvatarUpdate);
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -37,9 +68,19 @@ export default function Navbar() {
       />
 
       <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
-        {/* Logo (Left Side) */}
-        <a href="#" className="font-display font-black text-2xl tracking-wider text-slate-900 uppercase">
-          AKASH <span className="text-[#d69f10]">KUMAR</span>
+        {/* Profile Avatar + Logo (Left Side) */}
+        <a
+          href="#"
+          className="inline-flex items-center gap-3 font-display font-black text-2xl tracking-wider text-slate-900 uppercase"
+        >
+          <img
+            src={avatarUrl}
+            alt="Akash Kumar"
+            className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
+          />
+          <span>
+            AKASH <span className="text-[#d69f10]">KUMAR</span>
+          </span>
         </a>
 
         {/* Desktop Navigation (Right Side) */}
