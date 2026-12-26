@@ -40,7 +40,7 @@ export default function Projects() {
         "Streamlined candidate application and employer hiring workflow.",
         "Global edge delivery on Cloudflare Workers with mobile-first design."
       ],
-      image: "/project_jobsaathi.jpg",
+      image: "/project_jobsaathi.png",
       demoUrl: "https://jobsaathi.akashsingh91554.workers.dev/",
       githubUrl: "https://jobsaathi.akashsingh91554.workers.dev/",
       category: "Job Portal & SaaS",
@@ -57,7 +57,7 @@ export default function Projects() {
         "Legacy & leadership profile highlighting 30+ years of engineering trust.",
         "Direct consultation inquiry flow with responsive multi-device previews."
       ],
-      image: "/project_nirman.jpg",
+      image: "/project_nirman.png",
       demoUrl: "https://nirman.akashsingh91554.workers.dev/",
       githubUrl: "https://nirman.akashsingh91554.workers.dev/",
       category: "Architecture & Engineering",
@@ -74,7 +74,7 @@ export default function Projects() {
         "GST & Udyam registered B2B credibility and direct quote inquiry flow.",
         "Fast edge-cached delivery on Cloudflare Workers across all devices."
       ],
-      image: "/project_fateh_steel.jpg",
+      image: "/project_fateh_steel.png",
       demoUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
       githubUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
       category: "Industrial & Steel Manufacturing",
