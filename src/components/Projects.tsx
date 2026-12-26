@@ -21,7 +21,6 @@ interface Project {
   previewUrl?: string;
   demoUrl: string;
   githubUrl: string;
-  category: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -35,24 +34,34 @@ function ResponsiveLivePreview({
   device: "desktop" | "tablet" | "mobile";
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [containerWidth, setContainerWidth] = useState(760);
+  const [containerSize, setContainerSize] = useState({ width: 760, maxHeight: 480 });
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const updateWidth = () => setContainerWidth(el.clientWidth || 760);
-    updateWidth();
+    const updateSize = () => {
+      const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+      setContainerSize({
+        width: el.clientWidth || 760,
+        maxHeight: Math.max(280, Math.min(520, Math.round(vh * 0.55))),
+      });
+    };
+    updateSize();
 
-    const observer = new ResizeObserver(updateWidth);
+    const observer = new ResizeObserver(updateSize);
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("resize", updateSize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateSize);
+    };
   }, [device]);
 
   const targetWidth = device === "desktop" ? 1280 : device === "tablet" ? 768 : 375;
   const targetHeight = device === "desktop" ? 760 : device === "tablet" ? 680 : 620;
-  const maxBoxWidth = device === "desktop" ? containerWidth : device === "tablet" ? Math.min(containerWidth, 620) : Math.min(containerWidth, 375);
-  const scale = Math.min(1, maxBoxWidth / targetWidth);
+  const maxBoxWidth = device === "desktop" ? containerSize.width : device === "tablet" ? Math.min(containerSize.width, 620) : Math.min(containerSize.width, 375);
+  const scale = Math.min(1, maxBoxWidth / targetWidth, containerSize.maxHeight / targetHeight);
   const scaledHeight = Math.round(targetHeight * scale);
 
   return (
@@ -104,7 +113,6 @@ export default function Projects() {
       image: "/project_jobsaathi.png",
       demoUrl: "https://jobsaathi.akashsingh91554.workers.dev/",
       githubUrl: "https://jobsaathi.akashsingh91554.workers.dev/",
-      category: "Job Portal & SaaS",
       icon: Code,
     },
     {
@@ -122,7 +130,6 @@ export default function Projects() {
       previewUrl: "https://nirman-new.akashsingh91554.workers.dev/",
       demoUrl: "https://nirman.akashsingh91554.workers.dev/",
       githubUrl: "https://nirman.akashsingh91554.workers.dev/",
-      category: "Architecture & Engineering",
       icon: Code,
     },
     {
@@ -139,7 +146,6 @@ export default function Projects() {
       image: "/project_fateh_steel.jpg",
       demoUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
       githubUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
-      category: "Industrial & Steel Manufacturing",
       icon: Code,
     },
     {
@@ -156,7 +162,6 @@ export default function Projects() {
       image: "/project_polyrevive_live.png",
       demoUrl: "https://polyrevive.akashsingh91554.workers.dev/",
       githubUrl: "https://polyrevive.akashsingh91554.workers.dev/",
-      category: "CleanTech & Recycling",
       icon: Code,
     },
     {
@@ -173,7 +178,6 @@ export default function Projects() {
       image: "/project_shristy_live.png",
       demoUrl: "https://home-health-care-website.akashsingh91554.workers.dev/",
       githubUrl: "https://home-health-care-website.akashsingh91554.workers.dev/",
-      category: "Healthcare & Nursing",
       icon: Code,
     },
     {
@@ -190,7 +194,6 @@ export default function Projects() {
       image: "/project_mansha_live.png",
       demoUrl: "https://mansha-international.akashsingh91554.workers.dev/",
       githubUrl: "https://mansha-international.akashsingh91554.workers.dev/",
-      category: "Industrial Engineering",
       icon: Code,
     },
     {
@@ -207,7 +210,6 @@ export default function Projects() {
       image: "/project_primebuild_live.png",
       demoUrl: "https://prime-build-project-1.akashsingh91554.workers.dev/",
       githubUrl: "https://prime-build-project-1.akashsingh91554.workers.dev/",
-      category: "Architecture & Infrastructure",
       icon: Code,
     },
     {
@@ -224,7 +226,6 @@ export default function Projects() {
       image: "/project_hos_legal_live.png",
       demoUrl: "https://broken-dream-1a50.akashsingh91554.workers.dev/",
       githubUrl: "https://broken-dream-1a50.akashsingh91554.workers.dev/",
-      category: "FinTech & Legal Tech",
       icon: Code,
     },
     {
@@ -241,7 +242,6 @@ export default function Projects() {
       image: "/project_restro_live.png",
       demoUrl: "https://restro.akashsingh91554.workers.dev/",
       githubUrl: "https://restro.akashsingh91554.workers.dev/",
-      category: "Hospitality & Food Tech",
       icon: Code,
     },
     {
@@ -258,7 +258,6 @@ export default function Projects() {
       image: "/project_hos_bharat_live.png",
       demoUrl: "https://hos-bharat.akashsingh91554.workers.dev/",
       githubUrl: "https://hos-bharat.akashsingh91554.workers.dev/",
-      category: "Enterprise & Cloud",
       icon: Code,
     },
     {
@@ -275,7 +274,6 @@ export default function Projects() {
       image: "/project_bottle.png",
       demoUrl: "https://thriving-bunny-01ec14.netlify.app/",
       githubUrl: "https://github.com/Akashsinghkumar",
-      category: "Creative Frontend",
       icon: Code,
     },
     {
@@ -292,7 +290,6 @@ export default function Projects() {
       image: "/project_cosmetic.png",
       demoUrl: "https://thriving-bunny-01ec14.netlify.app/",
       githubUrl: "https://github.com/Akashsinghkumar",
-      category: "E-Commerce Design",
       icon: Code,
     },
     {
@@ -309,7 +306,6 @@ export default function Projects() {
       image: "/project_garden.png",
       demoUrl: "https://thriving-bunny-01ec14.netlify.app/",
       githubUrl: "https://github.com/Akashsinghkumar",
-      category: "Full Stack App",
       icon: Code,
     },
     {
@@ -326,7 +322,6 @@ export default function Projects() {
       image: "/project_motorcycle.png",
       demoUrl: "https://thriving-bunny-01ec14.netlify.app/",
       githubUrl: "https://thriving-bunny-01ec14.netlify.app/",
-      category: "Bespoke Portfolio",
       icon: Code,
     },
   ];
@@ -395,9 +390,6 @@ export default function Projects() {
                   className="object-cover object-top group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-white/20 via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 bg-white/90 border border-slate-200/80 px-2 py-0.5 rounded-md text-[8px] font-bold tracking-wider text-[#d69f10] uppercase shadow-xs">
-                  {project.category}
-                </span>
               </div>
 
               {/* Card Content */}
@@ -499,22 +491,19 @@ export default function Projects() {
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white border border-slate-200 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain p-6 md:p-10 text-left space-y-8 shadow-2xl relative"
+              className="bg-white border border-slate-200 rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-y-auto overscroll-contain p-4 md:p-6 text-left space-y-4 shadow-2xl relative"
             >
               {/* Close button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-full text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
+                className="absolute top-4 right-4 p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-full text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               {/* Title Header */}
-              <div className="space-y-1">
-                <span className="px-3 py-1 bg-[#e5ad19]/10 border border-[#e5ad19]/30 text-[#d69f10] rounded-full text-[10px] font-bold tracking-widest uppercase">
-                  {selectedProject.category}
-                </span>
-                <h3 className="font-display font-black text-2xl text-slate-900 mt-2">
+              <div className="pr-10">
+                <h3 className="font-display font-black text-xl md:text-2xl text-slate-900">
                   {selectedProject.title}
                 </h3>
               </div>
