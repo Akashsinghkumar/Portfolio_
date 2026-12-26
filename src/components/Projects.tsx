@@ -18,11 +18,7 @@ interface Project {
   tech: string[];
   features: string[];
   image: string;
-  responsiveImages?: {
-    desktop: string;
-    tablet: string;
-    mobile: string;
-  };
+  previewUrl?: string;
   demoUrl: string;
   githubUrl: string;
   category: string;
@@ -123,11 +119,7 @@ export default function Projects() {
         "Direct consultation inquiry flow with responsive multi-device previews."
       ],
       image: "/project_nirman.png",
-      responsiveImages: {
-        desktop: "/nirman_desktop_full.png",
-        tablet: "/nirman_tablet_full.png",
-        mobile: "/nirman_mobile_full.png",
-      },
+      previewUrl: "https://nirman-new.akashsingh91554.workers.dev/",
       demoUrl: "https://nirman.akashsingh91554.workers.dev/",
       githubUrl: "https://nirman.akashsingh91554.workers.dev/",
       category: "Architecture & Engineering",
@@ -562,31 +554,13 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Screen Mockup Frame — Real Responsive Viewport & Scrollable */}
+              {/* Screen Mockup Frame — Real Live Interactive Website (All Projects) */}
               <div className="w-full flex items-center justify-center p-3 md:p-5 bg-slate-50 border border-slate-200/50 rounded-2xl overflow-hidden">
-                {selectedProject.responsiveImages ? (
-                  <div
-                    className={`transition-all duration-300 overflow-y-auto overflow-x-hidden bg-white shadow-lg ${
-                      previewDevice === "desktop"
-                        ? "w-full h-[460px] rounded-xl border border-slate-300"
-                        : previewDevice === "tablet"
-                        ? "w-full max-w-[540px] h-[480px] rounded-2xl border-4 border-slate-700"
-                        : "w-[310px] sm:w-[360px] h-[540px] rounded-[28px] border-[6px] border-slate-800"
-                    }`}
-                  >
-                    <img
-                      src={selectedProject.responsiveImages[previewDevice]}
-                      alt={`${selectedProject.title} ${previewDevice} preview`}
-                      className="w-full h-auto block"
-                    />
-                  </div>
-                ) : (
-                  <ResponsiveLivePreview
-                    url={selectedProject.demoUrl}
-                    title={selectedProject.title}
-                    device={previewDevice}
-                  />
-                )}
+                <ResponsiveLivePreview
+                  url={selectedProject.previewUrl || selectedProject.demoUrl}
+                  title={selectedProject.title}
+                  device={previewDevice}
+                />
               </div>
 
               {/* Specifications details */}
