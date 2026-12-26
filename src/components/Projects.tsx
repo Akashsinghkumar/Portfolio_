@@ -136,7 +136,7 @@ export default function Projects() {
         "GST & Udyam registered B2B credibility and direct quote inquiry flow.",
         "Fast edge-cached delivery on Cloudflare Workers across all devices."
       ],
-      image: "/project_fateh_steel.png",
+      image: "/project_fateh_steel.jpg",
       demoUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
       githubUrl: "https://fateh-steel-services.akashsingh91554.workers.dev/",
       category: "Industrial & Steel Manufacturing",
@@ -490,12 +490,16 @@ export default function Projects() {
       {/* Case Study Mockups Dialog Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/50 backdrop-blur-md">
+          <div
+            data-lenis-prevent
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/50 backdrop-blur-md overscroll-contain"
+          >
             <motion.div
+              data-lenis-prevent
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white border border-slate-200 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 md:p-10 text-left space-y-8 shadow-2xl relative"
+              className="bg-white border border-slate-200 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain p-6 md:p-10 text-left space-y-8 shadow-2xl relative"
             >
               {/* Close button */}
               <button

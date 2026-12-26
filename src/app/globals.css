@@ -181,3 +181,12 @@ html.lenis, html.lenis body {
   border-radius: 0 0 12px 12px;
   z-index: 10;
 }
+
+/* Hide scrollbars while keeping scroll active */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
