@@ -484,68 +484,77 @@ export default function Projects() {
         {selectedProject && (
           <div
             data-lenis-prevent
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/50 backdrop-blur-md overscroll-contain"
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/50 backdrop-blur-md overscroll-contain"
           >
             <motion.div
               data-lenis-prevent
+              onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white border border-slate-200 rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-y-auto overscroll-contain p-4 md:p-6 text-left space-y-4 shadow-2xl relative"
+              className="bg-white border border-slate-200 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden text-left shadow-2xl relative"
             >
-              {/* Close button */}
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-full text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              {/* Title Header */}
-              <div className="pr-10">
-                <h3 className="font-display font-black text-xl md:text-2xl text-slate-900">
-                  {selectedProject.title}
-                </h3>
-              </div>
-
-              {/* Mockup switcher */}
-              <div className="flex items-center justify-between bg-slate-100 p-2 rounded-xl border border-slate-200/60">
-                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider px-2">
-                  Interactive Preview
-                </span>
-                <div className="flex items-center space-x-1">
+              {/* Fixed Top Header + Device Switcher (always visible) */}
+              <div className="shrink-0 p-4 md:px-6 md:pt-5 md:pb-3 border-b border-slate-200/80 bg-white space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display font-black text-lg sm:text-xl md:text-2xl text-slate-900 truncate">
+                    {selectedProject.title}
+                  </h3>
                   <button
-                    onClick={() => setPreviewDevice("desktop")}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
-                      previewDevice === "desktop"
-                        ? "bg-[#e5ad19] text-[#1e1e1e] shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
+                    onClick={() => setSelectedProject(null)}
+                    aria-label="Close Preview"
+                    className="p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-full text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0"
                   >
-                    <Laptop className="w-3.5 h-3.5" /> Desktop
-                  </button>
-                  <button
-                    onClick={() => setPreviewDevice("tablet")}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
-                      previewDevice === "tablet"
-                        ? "bg-[#e5ad19] text-[#1e1e1e] shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    <Tablet className="w-3.5 h-3.5" /> Tablet
-                  </button>
-                  <button
-                    onClick={() => setPreviewDevice("mobile")}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
-                      previewDevice === "mobile"
-                        ? "bg-[#e5ad19] text-[#1e1e1e] shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    <Smartphone className="w-3.5 h-3.5" /> Mobile
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
+
+                {/* Mockup switcher */}
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-2 rounded-xl border border-slate-200/60">
+                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider px-2">
+                    Interactive Preview
+                  </span>
+                  <div className="flex items-center space-x-1">
+                    <button
+                      onClick={() => setPreviewDevice("desktop")}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                        previewDevice === "desktop"
+                          ? "bg-[#e5ad19] text-[#1e1e1e] shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      <Laptop className="w-3.5 h-3.5" /> Desktop
+                    </button>
+                    <button
+                      onClick={() => setPreviewDevice("tablet")}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                        previewDevice === "tablet"
+                          ? "bg-[#e5ad19] text-[#1e1e1e] shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      <Tablet className="w-3.5 h-3.5" /> Tablet
+                    </button>
+                    <button
+                      onClick={() => setPreviewDevice("mobile")}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                        previewDevice === "mobile"
+                          ? "bg-[#e5ad19] text-[#1e1e1e] shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      <Smartphone className="w-3.5 h-3.5" /> Mobile
+                    </button>
+                  </div>
+                </div>
               </div>
+
+              {/* Scrollable Modal Body */}
+              <div
+                data-lenis-prevent
+                className="flex-1 overflow-y-auto overscroll-contain p-4 md:p-6 space-y-6"
+              >
 
               {/* Screen Mockup Frame — Real Live Interactive Website (All Projects) */}
               <div className="w-full flex items-center justify-center p-3 md:p-5 bg-slate-50 border border-slate-200/50 rounded-2xl overflow-hidden">
@@ -614,6 +623,7 @@ export default function Projects() {
                     VISIT WEBSITE <ArrowUpRight className="w-4 h-4" />
                   </a>
                 )}
+              </div>
               </div>
             </motion.div>
           </div>
