@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Shield, BookOpen, Bot, Network, X, Laptop, Tablet, Smartphone, Code } from "lucide-react";
@@ -27,6 +27,66 @@ interface Project {
   githubUrl: string;
   category: string;
   icon: React.ComponentType<{ className?: string }>;
+}
+
+function ResponsiveLivePreview({
+  url,
+  title,
+  device,
+}: {
+  url: string;
+  title: string;
+  device: "desktop" | "tablet" | "mobile";
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(760);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateWidth = () => setContainerWidth(el.clientWidth || 760);
+    updateWidth();
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [device]);
+
+  const targetWidth = device === "desktop" ? 1280 : device === "tablet" ? 768 : 375;
+  const targetHeight = device === "desktop" ? 760 : device === "tablet" ? 680 : 620;
+  const maxBoxWidth = device === "desktop" ? containerWidth : device === "tablet" ? Math.min(containerWidth, 620) : Math.min(containerWidth, 375);
+  const scale = Math.min(1, maxBoxWidth / targetWidth);
+  const scaledHeight = Math.round(targetHeight * scale);
+
+  return (
+    <div ref={containerRef} className="w-full flex justify-center">
+      <div
+        className={`overflow-hidden bg-white shadow-lg transition-all duration-300 ${
+          device === "mobile"
+            ? "rounded-[28px] border-[6px] border-slate-800"
+            : device === "tablet"
+            ? "rounded-2xl border-4 border-slate-700"
+            : "rounded-xl border border-slate-300"
+        }`}
+        style={{ width: `${Math.round(targetWidth * scale)}px`, height: `${scaledHeight}px` }}
+      >
+        <iframe
+          key={`${url}-${device}`}
+          src={url}
+          title={`${title} ${device} live preview`}
+          className="border-0 bg-white block"
+          style={{
+            width: `${targetWidth}px`,
+            height: `${targetHeight}px`,
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+          }}
+          loading="lazy"
+        />
+      </div>
+    </div>
+  );
 }
 
 export default function Projects() {
@@ -506,11 +566,11 @@ export default function Projects() {
               <div className="w-full flex items-center justify-center p-3 md:p-5 bg-slate-50 border border-slate-200/50 rounded-2xl overflow-hidden">
                 {selectedProject.responsiveImages ? (
                   <div
-                    className={`transition-all duration-300 overflow-y-auto overflow-x-hidden rounded-2xl border-2 border-slate-300 bg-white shadow-lg ${
+                    className={`transition-all duration-300 overflow-y-auto overflow-x-hidden bg-white shadow-lg ${
                       previewDevice === "desktop"
-                        ? "w-full h-[460px]"
+                        ? "w-full h-[460px] rounded-xl border border-slate-300"
                         : previewDevice === "tablet"
-                        ? "w-full max-w-[540px] h-[480px]"
+                        ? "w-full max-w-[540px] h-[480px] rounded-2xl border-4 border-slate-700"
                         : "w-[310px] sm:w-[360px] h-[540px] rounded-[28px] border-[6px] border-slate-800"
                     }`}
                   >
@@ -521,43 +581,11 @@ export default function Projects() {
                     />
                   </div>
                 ) : (
-                  <div
-                    className={`transition-all duration-300 overflow-hidden bg-white shadow-lg relative ${
-                      previewDevice === "desktop"
-                        ? "w-full h-[460px] rounded-xl border border-slate-300"
-                        : previewDevice === "tablet"
-                        ? "w-full max-w-[540px] h-[480px] rounded-2xl border-4 border-slate-700"
-                        : "w-[310px] sm:w-[375px] h-[540px] rounded-[28px] border-[6px] border-slate-800"
-                    }`}
-                  >
-                    <iframe
-                      key={`${selectedProject.demoUrl}-${previewDevice}`}
-                      src={selectedProject.demoUrl}
-                      title={`${selectedProject.title} ${previewDevice} live preview`}
-                      className="border-0 bg-white origin-top-left"
-                      style={
-                        previewDevice === "desktop"
-                          ? {
-                              width: "1280px",
-                              height: "767px",
-                              transform: "scale(0.6)",
-                              transformOrigin: "top left",
-                            }
-                          : previewDevice === "tablet"
-                          ? {
-                              width: "768px",
-                              height: "686px",
-                              transform: "scale(0.7)",
-                              transformOrigin: "top left",
-                            }
-                          : {
-                              width: "100%",
-                              height: "100%",
-                            }
-                      }
-                      loading="lazy"
-                    />
-                  </div>
+                  <ResponsiveLivePreview
+                    url={selectedProject.demoUrl}
+                    title={selectedProject.title}
+                    device={previewDevice}
+                  />
                 )}
               </div>
 
