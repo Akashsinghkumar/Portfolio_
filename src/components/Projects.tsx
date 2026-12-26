@@ -91,7 +91,7 @@ export default function Projects() {
         "B2B quote inquiry portal with enterprise email sync.",
         "Cloudflare Workers edge delivery for sub-second global speeds."
       ],
-      image: "/project_polyrevive.jpg",
+      image: "/project_polyrevive_live.png",
       demoUrl: "https://polyrevive.akashsingh91554.workers.dev/",
       githubUrl: "https://polyrevive.akashsingh91554.workers.dev/",
       category: "CleanTech & Recycling",
@@ -108,7 +108,7 @@ export default function Projects() {
         "Patient recovery testimonials and certified caregiver verification.",
         "Mobile-optimized booking flow with instant phone call actions."
       ],
-      image: "/project_shristy.png",
+      image: "/project_shristy_live.png",
       demoUrl: "https://home-health-care-website.akashsingh91554.workers.dev/",
       githubUrl: "https://home-health-care-website.akashsingh91554.workers.dev/",
       category: "Healthcare & Nursing",
@@ -125,7 +125,7 @@ export default function Projects() {
         "International B2B machinery quotation request system.",
         "Ultra-fast CDN asset delivery and responsive hardware frame views."
       ],
-      image: "/project_mansha.jpg",
+      image: "/project_mansha_live.png",
       demoUrl: "https://mansha-international.akashsingh91554.workers.dev/",
       githubUrl: "https://mansha-international.akashsingh91554.workers.dev/",
       category: "Industrial Engineering",
@@ -142,7 +142,7 @@ export default function Projects() {
         "Detailed fabrication, road safety & railing specification gallery.",
         "Fluid split-screen hero presentation with smooth scroll effects."
       ],
-      image: "/project_primebuild.webp",
+      image: "/project_primebuild_live.png",
       demoUrl: "https://prime-build-project-1.akashsingh91554.workers.dev/",
       githubUrl: "https://prime-build-project-1.akashsingh91554.workers.dev/",
       category: "Architecture & Infrastructure",
@@ -159,7 +159,7 @@ export default function Projects() {
         "Comprehensive equity, debt & startup advisory pipelines.",
         "Secure document intake workflow with instant consultation scheduler."
       ],
-      image: "/project_hos_legal.jpg",
+      image: "/project_hos_legal_live.png",
       demoUrl: "https://broken-dream-1a50.akashsingh91554.workers.dev/",
       githubUrl: "https://broken-dream-1a50.akashsingh91554.workers.dev/",
       category: "FinTech & Legal Tech",
@@ -176,7 +176,7 @@ export default function Projects() {
         "Signature dish highlights, ambience photography, and customer reviews.",
         "Smooth fluid transitions and mobile-first ordering experience."
       ],
-      image: "/project_restro.png",
+      image: "/project_restro_live.png",
       demoUrl: "https://restro.akashsingh91554.workers.dev/",
       githubUrl: "https://restro.akashsingh91554.workers.dev/",
       category: "Hospitality & Food Tech",
@@ -193,7 +193,7 @@ export default function Projects() {
         "Client success case studies and KPI growth dashboards.",
         "Optimized global edge distribution and responsive cross-device layout."
       ],
-      image: "/project_hos_bharat.jpg",
+      image: "/project_hos_bharat_live.png",
       demoUrl: "https://hos-bharat.akashsingh91554.workers.dev/",
       githubUrl: "https://hos-bharat.akashsingh91554.workers.dev/",
       category: "Enterprise & Cloud",
