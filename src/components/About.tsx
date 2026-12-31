@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
-import { Award, CheckCircle, Smile, Code2, Database, Terminal, Layers, Monitor, Play } from "lucide-react";
+import { Award, CheckCircle, Smile, Code2, Database, Terminal, Layers, Monitor, Play, ArrowUpRight, Plus, Download } from "lucide-react";
 
 function Counter({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -138,7 +138,74 @@ export default function About() {
 
   return (
     <section id="about" className="py-24 px-6 md:px-12 bg-[#cdebf7] text-slate-900 relative transition-colors duration-300">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto space-y-14">
+        {/* Intro Header (moved from Hero) */}
+        <div className="space-y-6 max-w-4xl text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-slate-200/60 backdrop-blur-md shadow-xs"
+          >
+            <span className="text-[10px] font-extrabold tracking-widest text-[#d69f10] uppercase">
+              Hi, I&apos;m Akash Kumar
+            </span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="space-y-4"
+          >
+            <h1 className="font-display font-black text-4xl sm:text-6xl tracking-tight text-slate-900 leading-[1.15]">
+              Freelance Software <br />
+              <span className="text-slate-800">Developer</span>
+            </h1>
+
+            <h2 className="text-[#d69f10] font-display font-extrabold text-xl sm:text-2xl tracking-wide uppercase">
+              Full Stack MERN Developer
+            </h2>
+
+            <p className="text-sm sm:text-base text-slate-700 font-medium max-w-xl leading-relaxed">
+              I help startups, businesses, and personal brands build modern, responsive, and high-performance web applications that deliver real results.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex flex-wrap items-center gap-4 pt-2"
+          >
+            <a
+              href="#contact"
+              className="px-6 py-3.5 bg-[#e5ad19] hover:bg-[#d69f10] text-[#1e1e1e] font-extrabold text-xs tracking-widest rounded-full transition-all uppercase inline-flex items-center gap-1.5 shadow-md cursor-pointer"
+            >
+              Contact Me <ArrowUpRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="#projects"
+              className="px-6 py-3.5 bg-white/85 hover:bg-white border border-slate-300 text-slate-900 font-extrabold text-xs tracking-widest rounded-full transition-all uppercase inline-flex items-center gap-1.5 cursor-pointer backdrop-blur-sm shadow-xs"
+            >
+              VIEW PROJECTS <Plus className="w-4 h-4 text-[#d69f10]" />
+            </a>
+
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="px-6 py-3.5 bg-white/85 hover:bg-white border border-slate-300 text-slate-900 font-extrabold text-xs tracking-widest rounded-full transition-all uppercase inline-flex items-center gap-1.5 cursor-pointer backdrop-blur-sm shadow-xs"
+            >
+              DOWNLOAD RESUME <Download className="w-4 h-4 text-[#d69f10]" />
+            </a>
+          </motion.div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start text-left">
           
           {/* Left Column: About Me Bio & Stats Counters Row */}
