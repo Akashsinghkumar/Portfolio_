@@ -148,9 +148,9 @@ export default function About() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-slate-200/60 backdrop-blur-md shadow-xs"
           >
-            <span className="text-[10px] font-extrabold tracking-widest text-[#d69f10] uppercase">
-              Hi, I&apos;m Akash Kumar
-            </span>
+            <h3 className="font-display font-black text-2xl md:text-3xl text-slate-900 tracking-tight uppercase">
+            About <span className="text-[#d69f10]">Me</span>
+            </h3>
           </motion.div>
 
           <motion.div
@@ -179,14 +179,11 @@ export default function About() {
           
           {/* Left Column: About Me Bio & Stats Counters Row */}
           <div className="lg:col-span-6 space-y-10">
-            <div className="space-y-4">
-              <h3 className="font-display font-black text-2xl md:text-3xl text-slate-900 tracking-tight uppercase">
-                About <span className="text-[#d69f10]">Me</span>
-              </h3>
-              <p className="text-sm sm:text-base text-slate-700 font-medium max-w-xl leading-relaxed text-justify">
-                I &apos; am <b>AKASH KUMAR</b>, B.Tech Computer Science graduate and Freelance Software Developer specializing in MERN Stack development. I enjoy creating fast, responsive, and visually appealing websites and web applications that solve real-world problems. My goal is to build high-quality digital products while maintaining clean, efficient, and scalable code.
-              </p>
-            </div>
+          <div className="space-y-4">
+          <p className="text-sm sm:text-base text-slate-700 font-medium max-w-xl leading-relaxed text-justify">
+          I &apos; am <b>AKASH KUMAR</b>, B.Tech Computer Science graduate and Freelance Software Developer specializing in MERN Stack development. I enjoy creating fast, responsive, and visually appealing websites and web applications that solve real-world problems. My goal is to build high-quality digital products while maintaining clean, efficient, and scalable code.
+          </p>
+          </div>
 
             {/* Stats row integrated at the bottom of the About column */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
