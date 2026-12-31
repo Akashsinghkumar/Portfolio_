@@ -25,7 +25,7 @@
   --color-absolute-dark: oklch(13% 0.01 250); /* Original #0b0c10 */
   --color-absolute-light: oklch(98% 0.005 250); /* Light theme background */
 
-  --font-display: "Outfit", var(--font-sans);
+  --font-display: "Plus Jakarta Sans", var(--font-sans);
   --font-body: "Plus Jakarta Sans", var(--font-sans);
 }
 
