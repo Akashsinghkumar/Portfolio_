@@ -183,8 +183,7 @@ export default function About() {
               <h3 className="font-display font-black text-2xl md:text-3xl text-slate-900 tracking-tight uppercase">
                 About <span className="text-[#d69f10]">Me</span>
               </h3>
-              <p className="text-sm text-slate-700 leading-relaxed font-light">
-                I&apos;m Akash Kumar, a B.Tech Computer Science graduate and Freelance Software Developer specializing in MERN Stack development. I enjoy creating fast, responsive, and visually appealing websites and web applications that solve real-world problems. My goal is to build high-quality digital products while maintaining clean, efficient, and scalable code.
+              <p className="text-sm sm:text-base text-slate-700 font-medium max-w-xl leading-relaxed text-justify">,  B.Tech Computer Science graduate and Freelance Software Developer specializing in MERN Stack development. I enjoy creating fast, responsive, and visually appealing websites and web applications that solve real-world problems. My goal is to build high-quality digital products while maintaining clean, efficient, and scalable code.
               </p>
             </div>
 
