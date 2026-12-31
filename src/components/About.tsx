@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
-import { Award, CheckCircle, Smile, Code2, Database, Terminal, Layers, Monitor, Play, ArrowUpRight, Plus, Download } from "lucide-react";
+import { Award, CheckCircle, Smile, Code2, Database, Terminal, Layers, Monitor, Play } from "lucide-react";
 
 function Counter({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -172,37 +172,6 @@ export default function About() {
             <p className="text-sm sm:text-base text-slate-700 font-medium max-w-xl leading-relaxed">
               I help startups, businesses, and personal brands build modern, responsive, and high-performance web applications that deliver real results.
             </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap items-center gap-4 pt-2"
-          >
-            <a
-              href="#contact"
-              className="px-6 py-3.5 bg-[#e5ad19] hover:bg-[#d69f10] text-[#1e1e1e] font-extrabold text-xs tracking-widest rounded-full transition-all uppercase inline-flex items-center gap-1.5 shadow-md cursor-pointer"
-            >
-              Contact Me <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#projects"
-              className="px-6 py-3.5 bg-white/85 hover:bg-white border border-slate-300 text-slate-900 font-extrabold text-xs tracking-widest rounded-full transition-all uppercase inline-flex items-center gap-1.5 cursor-pointer backdrop-blur-sm shadow-xs"
-            >
-              VIEW PROJECTS <Plus className="w-4 h-4 text-[#d69f10]" />
-            </a>
-
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3.5 bg-white/85 hover:bg-white border border-slate-300 text-slate-900 font-extrabold text-xs tracking-widest rounded-full transition-all uppercase inline-flex items-center gap-1.5 cursor-pointer backdrop-blur-sm shadow-xs"
-            >
-              DOWNLOAD RESUME <Download className="w-4 h-4 text-[#d69f10]" />
-            </a>
           </motion.div>
         </div>
 
